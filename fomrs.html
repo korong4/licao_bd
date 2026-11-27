@@ -1,0 +1,42 @@
+<!--- Classe: Catalogo-->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Novo jogo </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+      <nav>
+        <ul>
+            <li class="marca">Retro Games</li>
+            <li> <a href="index.html"> Home </a></li>
+            <li> <a href="fomrs.html"> Formulario </a></li>
+            <li id="botao">
+              <button onclick="alterarFundo()" type="button">Mudar Cor</button>
+            </li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="formulario">
+        <!-- Os ids abaixo (titulo, imagem, descricao, paragrafo) sao lidos pelo formulario.js -->
+        <form id="meuFormulario">
+            <h2>Novo jogo</h2>
+            <p class="subtitulo">Cadastre um jogo clássico para ele aparecer na galeria.</p>
+            <input id="titulo" type="text" placeholder="Nome do jogo" required> <br>
+            <input id="imagem" type="text" placeholder="Link da capa (ou img/arquivo.svg)" required> <br>
+            <input id="descricao" type="text" placeholder="Descrição da imagem" required> <br>
+            <textarea id="paragrafo" placeholder="Sobre o jogo (ano, empresa, curiosidades)" required></textarea> <br>
+            <button type="submit"> enviar </button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="formulario.js"></script>
+</body>
+</html>

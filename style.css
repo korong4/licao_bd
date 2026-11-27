@@ -1,0 +1,609 @@
+
+/* =====================================================
+   Catálogo de Jogos Clássicos
+   Estilo arcade com cores suaves e visual moderno
+   ===================================================== */
+
+/* ---------- Cores do site ---------- */
+:root {
+    --rosa: #ed5b9b;
+    --ciano: #42b9d6;
+    --amarelo: #f5c65b;
+    --verde: #55bd83;
+    --roxo: #8056c9;
+    --roxo-escuro: #302052;
+
+    --fundo-1: #f8f3fc;
+    --fundo-2: #edf5fa;
+    --fundo-3: #fff8ef;
+    --superficie: #ffffff;
+    --texto: #302943;
+    --texto-suave: #777087;
+    --borda: #e9e0f0;
+    --ponto: rgba(128, 86, 201, 0.10);
+
+    --sombra: 0 4px 14px rgba(48, 32, 82, 0.08);
+    --brilho: 0 8px 24px rgba(128, 86, 201, 0.18);
+}
+
+/* ---------- Tema escuro ---------- */
+body.escuro {
+    --fundo-1: #191329;
+    --fundo-2: #211a38;
+    --fundo-3: #171d32;
+    --superficie: #28213d;
+    --texto: #f3effb;
+    --texto-suave: #bcb3ce;
+    --borda: #403653;
+    --ponto: rgba(66, 185, 214, 0.09);
+
+    --sombra: 0 4px 16px rgba(0, 0, 0, 0.22);
+    --brilho: 0 8px 24px rgba(66, 185, 214, 0.15);
+}
+
+/* ---------- Configurações gerais ---------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--texto);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+
+    background:
+        linear-gradient(135deg, var(--fundo-1), var(--fundo-2), var(--fundo-3));
+
+    background-size: 200% 200%;
+    animation: fundoMovendo 20s ease infinite;
+    transition: background 0.3s, color 0.3s;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image: radial-gradient(var(--ponto) 1.5px, transparent 1.5px);
+    background-size: 32px 32px;
+}
+
+@keyframes fundoMovendo {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+p {
+    color: var(--texto);
+    margin: 0;
+}
+
+h2, h3 {
+    color: var(--texto);
+}
+
+/* ---------- Cabeçalho ---------- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    padding: 15px 32px;
+    margin: 0;
+
+    background: var(--roxo-escuro);
+    box-shadow: 0 3px 12px rgba(48, 32, 82, 0.20);
+}
+
+/* Pequeno detalhe colorido no cabeçalho */
+header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        var(--rosa),
+        var(--amarelo),
+        var(--ciano),
+        var(--verde)
+    );
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+
+    padding: 8px 16px;
+    border-radius: 8px;
+
+    transition: background 0.2s, transform 0.2s;
+}
+
+nav a:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Nome do site */
+.marca {
+    margin-right: 18px;
+    color: white;
+
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Botão de mudar o tema */
+#botao {
+    margin-left: auto;
+    border: none;
+}
+
+#botao button {
+    cursor: pointer;
+
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: transparent;
+    color: white;
+
+    font: inherit;
+    font-weight: 600;
+
+    padding: 8px 18px;
+    border-radius: 8px;
+
+    transition: background 0.2s, color 0.2s;
+}
+
+#botao button:hover {
+    background: white;
+    color: var(--roxo-escuro);
+}
+
+/* ---------- Bloco de boas-vindas ---------- */
+.cards {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+
+    max-width: 420px;
+    margin: 40px auto 12px;
+    padding: 30px 24px;
+
+    overflow: hidden;
+
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+
+    box-shadow: var(--sombra);
+    animation: entrar 0.5s ease;
+}
+
+/* Detalhe colorido dos blocos */
+.cards::before,
+.card::before,
+.formulario form::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+
+    background: linear-gradient(
+        90deg,
+        var(--rosa),
+        var(--roxo),
+        var(--ciano)
+    );
+}
+
+.cards img {
+    border-radius: 12px;
+    background: white;
+    padding: 6px;
+
+    box-shadow: var(--sombra);
+    transition: transform 0.3s;
+}
+
+.cards img:hover {
+    transform: scale(1.04);
+}
+
+.cards a {
+    text-decoration: none;
+}
+
+.cards button {
+    cursor: pointer;
+    border: none;
+
+    background: var(--verde);
+    color: white;
+
+    font: inherit;
+    font-weight: 700;
+
+    padding: 12px 25px;
+    border-radius: 9px;
+
+    box-shadow: 0 4px 10px rgba(85, 189, 131, 0.20);
+
+    transition: transform 0.2s, background 0.2s;
+}
+
+.cards button:hover {
+    background: #43a970;
+    transform: translateY(-3px);
+}
+
+.legenda {
+    text-align: center;
+    color: var(--texto-suave);
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+/* ---------- Título da galeria ---------- */
+.secao {
+    text-align: center;
+
+    font-family: "Courier New", monospace;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 1.7rem;
+
+    margin: 36px 0 0;
+
+    color: var(--roxo);
+}
+
+body.escuro .secao {
+    color: var(--ciano);
+}
+
+.secao::after {
+    content: "";
+    display: block;
+
+    width: 65px;
+    height: 4px;
+
+    margin: 10px auto 0;
+    border-radius: 5px;
+
+    background: linear-gradient(90deg, var(--rosa), var(--ciano));
+}
+
+.intro {
+    text-align: center;
+    color: var(--texto-suave);
+
+    max-width: 520px;
+    margin: 14px auto 0;
+    padding: 0 20px;
+}
+
+/* ---------- Galeria de jogos ---------- */
+.todosCards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 30px 20px 70px;
+}
+
+.vazio {
+    color: var(--texto-suave);
+    font-style: italic;
+    padding: 30px 0;
+}
+
+/* Cards individuais */
+.card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 285px;
+    overflow: hidden;
+
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+
+    box-shadow: var(--sombra);
+
+    animation: entrar 0.5s ease both;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--brilho);
+}
+
+@keyframes entrar {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Pequeno atraso na entrada dos cards */
+.card:nth-child(2) {
+    animation-delay: 0.08s;
+}
+
+.card:nth-child(3) {
+    animation-delay: 0.16s;
+}
+
+.card:nth-child(4) {
+    animation-delay: 0.24s;
+}
+
+.card:nth-child(5) {
+    animation-delay: 0.32s;
+}
+
+.card:nth-child(6) {
+    animation-delay: 0.40s;
+}
+
+.card:nth-child(n+7) {
+    animation-delay: 0.48s;
+}
+
+/* Imagens */
+.card .img {
+    order: -1;
+    overflow: hidden;
+    background: var(--borda);
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    height: 200px;
+
+    object-fit: cover;
+
+    transition: transform 0.35s;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+/* Textos dos jogos */
+.card .texto {
+    padding: 16px 20px 22px;
+    text-align: left;
+}
+
+.card .titulo {
+    margin: 0 0 8px;
+
+    font-family: "Courier New", monospace;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 1.1rem;
+
+    color: var(--roxo);
+}
+
+body.escuro .card .titulo {
+    color: var(--ciano);
+}
+
+.card .texto p {
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+}
+
+/* ---------- Formulário ---------- */
+.formulario {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    min-height: calc(100vh - 70px);
+    padding: 48px 20px;
+}
+
+.formulario form {
+    position: relative;
+    overflow: hidden;
+
+    width: 100%;
+    max-width: 440px;
+
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+
+    padding: 32px 28px 28px;
+
+    box-shadow: var(--sombra);
+    animation: entrar 0.5s ease;
+}
+
+.formulario h2 {
+    margin: 0 0 4px;
+
+    font-family: "Courier New", monospace;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 1.6rem;
+
+    color: var(--roxo);
+}
+
+body.escuro .formulario h2 {
+    color: var(--ciano);
+}
+
+.formulario .subtitulo {
+    color: var(--texto-suave);
+    margin-bottom: 22px;
+}
+
+/* Campos do formulário */
+.formulario input,
+.formulario textarea {
+    display: block;
+    width: 100%;
+
+    margin-bottom: 14px;
+    padding: 12px 14px;
+
+    font: inherit;
+    color: var(--texto);
+
+    background: var(--fundo-1);
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+
+    outline: none;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.formulario input:focus,
+.formulario textarea:focus {
+    border-color: var(--roxo);
+    box-shadow: 0 0 0 3px rgba(128, 86, 201, 0.13);
+}
+
+.formulario textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* Esconde as quebras de linha do HTML */
+.formulario form br {
+    display: none;
+}
+
+/* Botão de enviar */
+.formulario button[type="submit"] {
+    width: 100%;
+    cursor: pointer;
+    border: none;
+
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    padding: 13px;
+    border-radius: 9px;
+
+    text-transform: uppercase;
+
+    background: var(--roxo);
+    box-shadow: 0 4px 12px rgba(128, 86, 201, 0.20);
+
+    transition: transform 0.2s, background 0.2s;
+}
+
+.formulario button[type="submit"]:hover {
+    background: #6c43b5;
+    transform: translateY(-2px);
+}
+
+.formulario button[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+/* ---------- Ajustes para celular ---------- */
+@media (max-width: 520px) {
+    header {
+        padding: 12px 14px;
+    }
+
+    nav ul {
+        gap: 3px;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        padding: 8px 10px;
+    }
+
+    .marca {
+        font-size: 1.05rem;
+        margin-right: 8px;
+    }
+
+    #botao {
+        margin-left: 0;
+    }
+
+    .card {
+        width: 100%;
+    }
+
+    .cards {
+        margin: 25px 15px 12px;
+    }
+
+    .secao {
+        font-size: 1.4rem;
+        letter-spacing: 2px;
+    }
+}
+
+/* ---------- Acessibilidade ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
